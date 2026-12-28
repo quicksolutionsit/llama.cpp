@@ -45,7 +45,9 @@ RUN apt-get update && \
     wget -q "https://github.com/oneapi-src/level-zero/releases/download/v${LEVEL_ZERO_VERSION}/libze1_${LEVEL_ZERO_VERSION}%2B${LEVEL_ZERO_UBUNTU_VERSION}_amd64.deb" -O libze1.deb && \
     wget -q "https://github.com/oneapi-src/level-zero/releases/download/v${LEVEL_ZERO_VERSION}/libze-dev_${LEVEL_ZERO_VERSION}%2B${LEVEL_ZERO_UBUNTU_VERSION}_amd64.deb" -O libze-dev.deb && \
     apt-get -o Dpkg::Options::="--force-overwrite" install -y ./libze1.deb ./libze-dev.deb && \
-    rm -f /tmp/libze1.deb /tmp/libze-dev.deb
+    wget -q "https://github.com/intel/compute-runtime/releases/download/26.40.40196.8/intel-ocloc_26.40.40196.8-0_amd64.deb" -O intel-ocloc.deb && \
+    apt-get install -y ./intel-ocloc.deb && \
+    rm -f /tmp/libze1.deb /tmp/libze-dev.deb /tmp/intel-ocloc.deb
 
 WORKDIR /app
 
